@@ -437,7 +437,7 @@
                      (assoc :map {:compile (fn [schema _]
                                              (let [keyword-keys (->> (mu/keys schema)
                                                                      (filter keyword?)
-                                                                     (map name)
+                                                                     (map (comp str symbol))
                                                                      set)]
                                                (-transform-map-keys keyword-keys -string->keyword)))}))
                    (cond-> json-vectors (assoc :vector -sequential->vector)))
